@@ -1,0 +1,1073 @@
+/* ---
+ * 1. Principios y Variables (Tokens de Diseño)
+ * --- */
+
+/* Se definen los colores, tipografías y espaciados como variables
+   para cumplir con el principio de "Coherencia" del PRD. */
+:root {
+    /* Tipografía (PRD 9) */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+
+    /* Colores Modo Diurno (por defecto) (PRD 9) */
+    --color-background: #FFFFFF;
+    --color-text: #111111;
+    --color-primary: #E30613;
+    /* Rojo BAFO */
+    --color-surface: #F5F5F5;
+    --color-border: #DDDDDD;
+    --color-primary-alpha: rgba(227, 6, 19, 0.2);
+}
+
+/* Colores Modo Nocturno (PRD 9) */
+/* Se activa cuando el <html> tiene el atributo data-theme="dark" */
+[data-theme="dark"] {
+    --color-background: #121212;
+    /* Gris carbón */
+    --color-text: #EAEAEA;
+    --color-primary: #00AEEF;
+    /* Azul BAFO */
+    --color-surface: #1E1E1E;
+    --color-border: #333333;
+    --color-primary-alpha: rgba(0, 174, 239, 0.2);
+}
+
+/* ---
+ * 2. Estilos Globales y Reseteo
+ * --- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    margin: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* ---
+ * 3. Componentes y Utilidades de Accesibilidad (PRD 10)
+ * --- */
+
+/* Enlace "Saltar al contenido" (Requerimiento 10.2) */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-primary);
+    color: var(--color-background);
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ---
+ * 4. Layout Básico (Header / Footer)
+ * --- */
+
+.site-header {
+    padding: 0 2rem; /* Padding horizontal para los bordes en móvil */
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease-in-out;
+    /* Header fijo para que siempre esté visible */
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+.site-header--hidden {
+    transform: translateY(-100%);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px; /* Mismo ancho que .page-content */
+    margin: 0 auto;
+    padding: 1rem 0; /* Padding vertical */
+}
+
+/* ---
+ * 5. Componentes Específicos
+ * --- */
+
+/* Logo */
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    z-index: 1001;
+    /* Para que esté sobre el menú móvil */
+}
+
+/* Botón genérico (PRD 9) */
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-primary);
+    color: var(--color-background); /* Funciona en ambos temas */
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.button:hover, .button:focus {
+    transform: translateY(-3px);
+    outline: 2px solid var(--color-primary);
+}
+
+/* Acciones del Header (Grupo de botones) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Navegación Principal (Desktop) */
+.nav-list {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 400;
+    position: relative;
+    padding-bottom: 0.25rem;
+    transition: color 0.3s ease;
+}
+
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease-out;
+}
+
+.nav-list a:hover::after,
+.nav-list a:focus::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Estilo para el enlace de la página actual en la navegación */
+.nav-list a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+.nav-list a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* Botón del menú hamburguesa */
+.menu-toggle {
+    display: none;
+    /* Oculto en desktop por defecto */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+    /* Por encima del nav móvil */
+}
+
+.hamburger-line {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-text);
+    margin: 5px 0;
+    transition: transform 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background-color: var(--color-border);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-text);
+    transition: color 0.3s ease;
+}
+
+/* Hide moon by default */
+.theme-toggle .moon {
+    display: none;
+}
+
+/* Social Media Links */
+.social-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1rem;
+}
+
+/* In dark mode, hide sun and show moon */
+[data-theme="dark"] .theme-toggle .sun {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .moon {
+    display: block;
+}
+
+/* Utilidad para ocultar visualmente pero mantener accesible para screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Footer Specifics */
+.site-footer {
+    background-color: var(--color-surface);
+    padding: 3rem 2rem 1rem;
+    border-top: 1px solid var(--color-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-brand .logo {
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.footer-contact address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+.footer-contact a {
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-contact a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* ---
+ * 6. Layout de Secciones de la Página
+ * --- */
+
+.hero-section {
+    position: relative;
+    height: 70vh; /* Ocupa el 70% de la altura de la ventana */
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #FFFFFF; /* Texto blanco para contraste */
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Overlay oscuro */
+    z-index: -1;
+}
+
+.hero-content {
+    padding: 2rem;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7); /* Sombra más pronunciada para mejorar legibilidad */
+}
+
+.hero-content h1 {
+    /* Tipografía fluida para que se adapte a diferentes pantallas */
+    font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.hero-content p {
+    font-size: clamp(1.1rem, 2vw + 0.5rem, 1.5rem);
+    max-width: 60ch; /* Evita que la línea sea demasiado larga en pantallas grandes */
+    margin: 1rem auto 0;
+}
+
+.home-section {
+    padding: 4rem 2rem;
+    max-width: 800px; /* Limita el ancho del contenido para mejor legibilidad */
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.home-section .events-grid-modern {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    text-align: left; /* Asegura que el contenido de las tarjetas esté alineado a la izquierda */
+}
+
+/* Layout para la sección de galería en el Home */
+.home-gallery-layout {
+    display: grid;
+    grid-template-columns: 1fr; /* Stacks on mobile by default */
+    gap: 2rem;
+    align-items: center;
+}
+
+.home-gallery__text p {
+    font-size: 1.25rem; /* Texto más grande */
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.home-gallery__card-container {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: minmax(auto, 320px);
+}
+
+.page-title-section {
+    background-color: var(--color-surface);
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.page-content section {
+    margin-bottom: 3rem;
+}
+
+.footer-copyright {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9rem;
+}
+
+/* --- Página de Eventos (Estilo Moderno) --- */
+.events-grid-modern {
+    display: grid;
+    /* Grilla responsiva: 1 columna en móvil, se ajusta en pantallas más grandes */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: 1.5rem;
+}
+
+.event-card-modern {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+/* Hacer que la tarjeta sea visualmente interactiva */
+.event-card-modern.clickable {
+    cursor: pointer;
+}
+
+/* Colores alternados para mejor contraste visual */
+.event-card-modern:nth-child(even) {
+    background-color: var(--color-background);
+}
+
+.event-card-modern:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .event-card-modern:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.event-card-modern__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    text-align: center;
+}
+
+.event-card-modern__date .day {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.event-card-modern__date .month {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.event-card-modern__info {
+    flex-grow: 1;
+    min-width: 0; /* Previene problemas de desbordamiento de texto en flexbox */
+}
+
+.event-card-modern__info .event-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+}
+
+.event-card-modern__info .event-meta {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.event-card-modern__link {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.event-card-modern:hover .event-card-modern__link,
+.event-card-modern__link:focus-visible {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    outline: none;
+}
+
+/* Estilos para eventos pasados */
+.event-card-modern.past-event {
+    opacity: 0.6;
+    background-color: var(--color-surface) !important; /* Sobrescribe el color alternado */
+    filter: grayscale(50%);
+}
+
+.event-card-modern.past-event:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Estilo para destacar el evento más próximo */
+.event-card-modern--nearest {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-alpha), 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-5px);
+}
+
+[data-theme="dark"] .event-card-modern--nearest {
+    box-shadow: 0 0 0 3px var(--color-primary-alpha), 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.event-card-modern--nearest:hover {
+    /* Mantenemos el estado destacado al hacer hover, evitando que "salte" */
+    transform: translateY(-5px);
+}
+
+/* --- Modal para Eventos --- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Oculto por defecto y no accesible */
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.3s, opacity 0.3s ease;
+}
+
+.modal.is-visible {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.3s ease;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    cursor: pointer;
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--color-surface);
+    padding: 1.5rem;
+    border-radius: 12px;
+    max-width: 90vw;
+    max-height: 90vh;
+    width: 500px; /* Ancho base */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal.is-visible .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    background: transparent;
+    border: 0;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: 0.5rem;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    z-index: 1;
+}
+
+.modal-close:hover {
+    opacity: 1;
+}
+
+#modal-poster {
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+    background-color: var(--color-border);
+    border-radius: 8px;
+}
+
+#modal-ig-link {
+    align-self: center;
+    width: auto;
+}
+
+/* Bloquea el scroll del body cuando el modal está abierto */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Estilos para la sección del equipo en "Quiénes Somos" */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.team-member-card {
+    background-color: var(--color-surface);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.team-member-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: var(--color-border);
+}
+
+.team-member-card h3 {
+    margin: 1rem 0 0.25rem;
+}
+.team-member-card p {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+}
+
+/* --- Página de Galería --- */
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+    background-color: var(--color-border);
+}
+
+.filter-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    border-color: var(--color-primary);
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.album-card {
+    position: relative;
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 4 / 5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-card:hover, .album-card:focus-within {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.album-card__peeking-images {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.peeking-image {
+    position: absolute;
+    bottom: 25%;
+    left: 50%;
+    width: 70%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border: 3px solid var(--color-background);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.peeking-image:nth-child(1) {
+    transform: translate(-50%, 10%) rotate(-8deg);
+    z-index: 1;
+}
+.peeking-image:nth-child(2) {
+    transform: translate(-50%, 0) rotate(2deg);
+    z-index: 2;
+}
+.peeking-image:nth-child(3) {
+    transform: translate(-50%, -10%) rotate(10deg);
+    z-index: 3;
+}
+
+/* Hover animation */
+.album-card:hover .peeking-image:nth-child(1) {
+    transform: translate(-65%, 5%) rotate(-12deg) scale(1.05);
+}
+.album-card:hover .peeking-image:nth-child(2) {
+    transform: translate(-50%, -15%) rotate(0deg) scale(1.05);
+}
+.album-card:hover .peeking-image:nth-child(3) {
+    transform: translate(-35%, 0%) rotate(12deg) scale(1.05);
+}
+
+.album-card__info {
+    position: relative;
+    z-index: 4;
+    background: linear-gradient(to top, var(--color-surface) 60%, transparent);
+    margin: 0 -1.5rem -1.5rem;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: left;
+}
+
+.album-card__info h3 {
+    margin: 0 0 0.25rem;
+}
+
+.album-card__info .image-count {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.album-card.hide {
+    display: none;
+}
+
+/* --- Lightbox para Galería --- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1010;
+    background-color: rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Oculto por defecto */
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.3s, opacity 0.3s ease;
+}
+
+.lightbox.is-visible {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.3s ease;
+}
+
+.lightbox-container {
+    position: relative;
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 90vh;
+    cursor: default;
+}
+
+#lightbox-image {
+    display: block;
+    max-height: 90vh;
+    max-width: 90vw;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transform: scale(0.95);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.lightbox.is-visible #lightbox-image {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    background-color: rgba(30, 30, 30, 0.6);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    z-index: 1;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    opacity: 1;
+}
+
+.lightbox-close {
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 2rem;
+    width: 44px;
+    height: 44px;
+    line-height: 1;
+}
+
+.lightbox-prev, .lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    padding: 0.75rem 1rem;
+}
+
+.lightbox-prev { left: 0.5rem; }
+.lightbox-next { right: 0.5rem; }
+
+.page-content section:not(:last-child) {
+    margin-bottom: 3rem;
+}
+
+/* --- Página de Contacto --- */
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-alpha);
+}
+
+.contact-form .button {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.quick-replies {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quick-replies p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-right: 0.5rem;
+}
+
+.quick-reply-btn {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.quick-reply-btn:hover {
+    background-color: var(--color-border);
+}
+
+/* --- Página de Apóyanos --- */
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.support-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.support-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+.support-card .button {
+    margin-top: auto; /* Empuja el botón hacia abajo */
+    align-self: center;
+}
+
+/* ---
+ * 7. Media Queries para Responsividad (PRD 5)
+ * --- */
+
+@media (max-width: 768px) {
+
+    .primary-navigation {
+        position: fixed;
+        inset: 0 0 0 30%;
+        /* top, right, bottom, left */
+        background: var(--color-surface);
+        padding: min(20vh, 10rem) 2rem;
+        transform: translateX(100%);
+        transition: transform 350ms ease-out;
+        z-index: 1000;
+    }
+
+    .primary-navigation[data-visible="true"] {
+        transform: translateX(0%);
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Bloquea el scroll y añade un overlay cuando el menú está abierto */
+    body.nav-open {
+        overflow: hidden;
+    }
+
+    .hero-section, .home-section {
+        padding: 3rem 1.5rem;
+    }
+
+    .page-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* En pantallas más grandes, se divide en dos columnas */
+@media (min-width: 800px) {
+    .home-gallery-layout {
+        grid-template-columns: 1fr 1fr;
+        text-align: left;
+    }
+}

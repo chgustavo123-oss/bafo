@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos - BAFO</title>
+    <meta name="description" content="Calendario de próximos eventos y presentaciones del Ballet Folklórico BAFO.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Poppins:wght@700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Script principal (defer para no bloquear el renderizado) -->
+    <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+    <!-- Enlace para accesibilidad -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Header semántico -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo">BAFO</a>
+
+            <nav class="primary-navigation" id="primary-navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+                    <li><a href="eventos.html" aria-current="page">Eventos</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="apoyanos.html">Apóyanos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar entre modo claro y oscuro">
+                    <span class="sr-only">Cambiar tema</span>
+                    <svg class="sun" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                      <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.106a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.836 17.836a.75.75 0 00-1.06-1.06l-1.59 1.591a.75.75 0 101.06 1.06l1.59-1.591zM12 18.75a.75.75 0 00.75.75v2.25a.75.75 0 00-1.5 0v-2.25a.75.75 0 00.75-.75zM7.214 17.836a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM3 12a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h2.25A.75.75 0 013 12zM6.106 6.106a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59z" />
+                    </svg>
+                    <svg class="moon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                      <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 004.463-.69a.75.75 0 01.981.981A10.503 10.503 0 0118 19.5a10.5 10.5 0 01-10.5-10.5c0-1.413.29-2.756.819-3.972a.75.75 0 01.819-.162z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" aria-controls="primary-navigation" aria-expanded="false">
+                    <span class="sr-only">Menú</span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal de la página -->
+    <main id="main-content">
+        <section class="page-title-section">
+            <h1>Próximos Eventos</h1>
+            <p>Acompáñanos en nuestras próximas presentaciones y vive la magia del folklore.</p>
+        </section>
+
+        <div class="page-content">
+            <div class="events-grid-modern">
+                <!-- Event Card 1 -->
+                <!-- Al hacer clic, se abrirá un pop-up. Asegúrate de que las rutas de data-poster-src y data-ig-link sean correctas. -->
+                <article class="event-card-modern clickable" role="button" tabindex="0" data-date="2025-10-18" data-poster-src="assets/img/image-not-found.png" data-ig-link="#">
+                    <div class="event-card-modern__date">
+                        <span class="day">18</span>
+                        <span class="month">OCT</span>
+                    </div>
+                    <div class="event-card-modern__info">
+                        <h3 class="event-title">Festival de Danza Tradicional</h3>
+                        <p class="event-meta">19:00 hrs &bull; Teatro Municipal</p>
+                    </div>
+                    <div class="event-card-modern__link" aria-label="Ver afiche del evento">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="24" height="24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </article>
+                <!-- Event Card 2 -->
+                <article class="event-card-modern clickable" role="button" tabindex="0" data-date="2025-11-22" data-poster-src="assets/img/image-not-found.png" data-ig-link="#">
+                    <div class="event-card-modern__date">
+                        <span class="day">22</span>
+                        <span class="month">NOV</span>
+                    </div>
+                    <div class="event-card-modern__info">
+                        <h3 class="event-title">Gala Folklórica Anual</h3>
+                        <p class="event-meta">20:30 hrs &bull; Centro Cultural</p>
+                    </div>
+                    <div class="event-card-modern__link" aria-label="Ver afiche del evento">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="24" height="24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </article>
+                <!-- Event Card 3 -->
+                <article class="event-card-modern clickable" role="button" tabindex="0" data-date="2025-12-20" data-poster-src="assets/img/image-not-found.png" data-ig-link="#">
+                    <div class="event-card-modern__date">
+                        <span class="day">20</span>
+                        <span class="month">DIC</span>
+                    </div>
+                    <div class="event-card-modern__info">
+                        <h3 class="event-title">Encuentro de Culturas</h3>
+                        <p class="event-meta">18:00 hrs &bull; Auditorio Nacional</p>
+                    </div>
+                    <div class="event-card-modern__link" aria-label="Ver afiche del evento">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="24" height="24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para mostrar el afiche del evento -->
+    <div class="modal" id="event-modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-overlay" tabindex="-1" data-close-modal></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Cerrar modal" data-close-modal>&times;</button>
+            <img src="" alt="Afiche del evento" id="modal-poster">
+            <a href="#" id="modal-ig-link" class="button" target="_blank" rel="noopener noreferrer">Ver en Instagram</a>
+        </div>
+    </div>
+
+    <!-- Footer semántico -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">BAFO</a>
+                <p>Promoviendo la cultura y el folklore a través de la danza.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Contacto</h3>
+                <address>
+                    Ciudad, País<br>
+                    <a href="mailto:contacto@bafoficial.com">contacto@bafoficial.com</a><br>
+                    <a href="tel:+1234567890">(123) 456-7890</a>
+                </address>
+            </div>
+            <div class="footer-social">
+                <h3>Síguenos</h3>
+                <ul class="social-links">
+                    <li><a href="#" aria-label="Facebook">FB</a></li>
+                    <li><a href="#" aria-label="Instagram">IG</a></li>
+                    <li><a href="#" aria-label="YouTube">YT</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2024 BAFO. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
